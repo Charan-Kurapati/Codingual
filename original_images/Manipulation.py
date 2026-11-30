@@ -7,19 +7,19 @@ import matplotlib.pyplot as plt
 
 # PART 1: Set up folder paths
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
+SCRIPT_ = os.path.name(os.path.abspath(__file__))
+PROJECT_ = os.path.name(SCRIPT_)
 
-INPUT_DIR = os.path.join(PROJECT_DIR, "original_images")
-OUTPUT_DIR = os.path.join(PROJECT_DIR, "output_images")
+INPUT_ = os.path.join(PROJECT_, "original_images")
+OUTPUT_ = os.path.join(PROJECT_, "output_images")
 
 # Create output folder if it does not exist
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+os.makes(OUTPUT_, exist_ok=True)
 
 # Check whether input folder exists
-if not os.path.isdir(INPUT_DIR):
+if not os.path.is(INPUT_):
     raise FileNotFoundError(
-        f"Input folder not found: {INPUT_DIR}\n"
+        f"Input folder not found: {INPUT_}\n"
         "Please create the 'original_images' folder."
     )
 
@@ -28,18 +28,18 @@ if not os.path.isdir(INPUT_DIR):
 supported_exts = (".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp")
 
 image_files = [
-    f for f in os.listdir(INPUT_DIR)
+    f for f in os.list(INPUT_)
     if f.lower().endswith(supported_exts)
 ]
 
 if not image_files:
     raise FileNotFoundError(
-        f"No images found in '{INPUT_DIR}'.\n"
+        f"No images found in '{INPUT_}'.\n"
         "Please place at least one JPG, PNG, BMP or TIFF image in this folder."
     )
 
 # Select the first image
-image_path = os.path.join(INPUT_DIR, sorted(image_files)[0])
+image_path = os.path.join(INPUT_, sorted(image_files)[0])
 
 print(f"[INFO] Loading image: {image_path}")
 
@@ -135,7 +135,7 @@ outputs = {
 
 for filename, img in outputs.items():
 
-    save_path = os.path.join(OUTPUT_DIR, filename)
+    save_path = os.path.join(OUTPUT_, filename)
 
     success = cv2.imwrite(save_path, img)
 
@@ -148,4 +148,4 @@ for filename, img in outputs.items():
 # PART 8: Display final message
 
 print("\n[DONE] All transformations complete!")
-print(f"Check your output folder: {OUTPUT_DIR}")
+print(f"Check your output folder: {OUTPUT_}")
